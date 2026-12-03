@@ -47,7 +47,8 @@ ShopOnline.Ch02.slnx
 │   │   ├── Observers/OrderObservers.cs
 │   │   ├── Strategies/ReportStrategies.cs
 │   │   └── Program.cs                    # composition root: nơi DUY NHẤT dùng new
-│   └── ShopOnline.Ch02.Tests/       # xUnit, AAA
+│   ├── ShopOnline.Ch02.Tests/       # xUnit, AAA
+│   └── ShopOnline.Ch02.Web/         # ASP.NET Core Razor Pages (demo web)
 └── README-Ch02.md
 ```
 
@@ -63,8 +64,21 @@ Hoặc dùng CLI:
 ```powershell
 dotnet build ShopOnline.Ch02.slnx
 dotnet test  ShopOnline.Ch02.slnx      # Passed: 15, Failed: 0
-dotnet run --project src/ShopOnline.Ch02.App/ShopOnline.Ch02.App.csproj
+dotnet run --project src/ShopOnline.Ch02.App/ShopOnline.Ch02.App.csproj   # demo console
+dotnet run --project src/ShopOnline.Ch02.Web --launch-profile http        # demo web
 ```
+
+### Demo web (Razor Pages)
+
+Chạy lệnh trên rồi mở `http://localhost:5070`:
+
+- **Cửa hàng** (`/Index`): sản phẩm + form đặt hàng. `Program.cs` là composition root đăng ký
+  `IProductRepository` (bọc bởi **Decorator** `LoggingProductRepository`), `OrderService`
+  với 2 **Observer**, `IAppLogger` ghi vào bộ nhớ để hiện log ngay trên trang.
+- Chọn kênh Email / Sms / Slack → **Factory** trả về `INotificationService` tương ứng.
+- **Đơn hàng / Báo cáo** (`/Orders`): đổi strategy Console ↔ CSV, `ReportService` không đổi.
+
+> Web dùng lại nguyên service/pattern của bài Ch02, không viết lại luật nghiệp vụ.
 
 > Lớp Domain thuần (không dính File/Console/DB) nên test chạy nhanh, độc lập,
 > chạy thứ tự nào cũng được — đúng mục 2.4 của PDF.
