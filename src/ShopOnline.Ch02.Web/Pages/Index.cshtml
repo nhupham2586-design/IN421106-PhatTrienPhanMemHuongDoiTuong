@@ -1,0 +1,78 @@
+﻿@page
+@model ShopOnline.Ch02.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Cửa hàng";
+}
+
+<div class="p-4 mb-4 rounded bg-light">
+    <h1 class="display-6 mb-1">ShopOnline.Ch02</h1>
+    <p class="text-muted mb-0">
+        Web demo dùng lại service &amp; pattern từ bài Ch02:
+        <strong>OrderService</strong> (SRP/DI), <strong>Decorator</strong>,
+        <strong>Observer</strong>, <strong>Factory</strong>, <strong>Strategy</strong>.
+    </p>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-info">@Model.Message</div>
+}
+
+<h2>Sản phẩm</h2>
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>Tên</th><th>Mô tả</th><th>Giá</th><th>Tồn kho</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model.Products)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Description</td>
+                <td>@product.Price.ToString("N0") đ</td>
+                <td>@product.Stock</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Đặt hàng</h2>
+<form method="post" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <label asp-for="ProductId" class="form-label">Sản phẩm</label>
+        <select asp-for="ProductId" class="form-select">
+            @foreach (var product in Model.Products)
+            {
+                <option value="@product.Id">@product.Name (@product.Price.ToString("N0") đ)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="Quantity" class="form-label">Số lượng</label>
+        <input asp-for="Quantity" class="form-control" min="1" />
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Channel" class="form-label">Kênh thông báo (Factory)</label>
+        <select asp-for="Channel" class="form-select" asp-items="Html.GetEnumSelectList<ShopOnline.Ch02.App.Abstractions.NotificationChannel>()"></select>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="CustomerName" class="form-label">Khách hàng</label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Email" class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Phone" class="form-label">Điện thoại</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Đặt hàng →</button>
+        <a asp-page="/Orders" class="btn btn-outline-secondary">Xem đơn hàng / báo cáo</a>
+    </div>
+</form>
+
+<h2>Hoạt động gần đây</h2>
+<p class="text-muted">Log từ <em>Decorator</em>, <em>Observer</em> và <em>Factory</em> qua <code>IAppLogger</code>.</p>
+<pre class="bg-dark text-light p-3 rounded">@string.Join("\n", Model.Activity)</pre>
