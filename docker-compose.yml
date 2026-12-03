@@ -1,4 +1,4 @@
-# PostgreSQL 16 cho bai Ch04 (chay khi co Docker).
+# PostgreSQL 16 cho bai Ch05 (chay khi co Docker).
 # Mac dinh API dung SQLite de demo khong can DB server; de doi sang PostgreSQL:
 #   ConnectionStrings__DefaultConnection=Host=localhost;Port=5432;Database=shoponline;Username=postgres;Password=secret
 services:
