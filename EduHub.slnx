@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EduHub.Console/EduHub.Console.csproj" />
+    <Project Path="src/EduHub.Domain/EduHub.Domain.csproj" />
+  </Folder>
+</Solution>
