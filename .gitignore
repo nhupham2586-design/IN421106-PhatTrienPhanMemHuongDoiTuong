@@ -11,6 +11,11 @@ obj/
 *.cache
 TestResults/
 
+## SQLite local demo
+*.db
+*.db-shm
+*.db-wal
+
 ## OS
 .DS_Store
 Thumbs.db
