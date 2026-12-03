@@ -1,0 +1,6 @@
+@ShopOnline.Ch03.API_HostAddress = http://localhost:5210
+
+GET {{ShopOnline.Ch03.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
