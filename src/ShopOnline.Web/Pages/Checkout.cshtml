@@ -1,0 +1,51 @@
+@page
+@model CheckoutModel
+@{
+    ViewData["Title"] = "Đặt hàng";
+}
+
+<h1 class="h3 mb-3">Thông tin đặt hàng</h1>
+
+@if (Model.Cart is null || Model.Cart.Items.Count == 0)
+{
+    <div class="alert alert-warning">
+        Giỏ hàng trống. <a asp-page="/Index">Quay lại cửa hàng</a>.
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-7">
+            <form method="post">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label">Họ tên</label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Phone" class="form-label">Điện thoại</label>
+                    <input asp-for="Phone" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-success">Xác nhận đặt hàng</button>
+            </form>
+        </div>
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Tóm tắt</h5>
+                    <p>Số lượng: @Model.Cart.ItemCount</p>
+                    <p class="h4 text-danger">@Model.Cart.TotalAmount.ToString("N0") đ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

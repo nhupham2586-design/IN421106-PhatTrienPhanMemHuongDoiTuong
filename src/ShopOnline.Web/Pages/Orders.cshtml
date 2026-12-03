@@ -1,0 +1,53 @@
+@page
+@model OrdersModel
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+}
+
+<h1 class="h3 mb-3">Quản lý đơn hàng <span class="badge bg-secondary">Nhân viên</span></h1>
+
+@if (TempData["Message"] is string ok) { <div class="alert alert-success">@ok</div> }
+@if (TempData["Error"] is string bad) { <div class="alert alert-danger">@bad</div> }
+
+@if (Model.Orders.Count == 0)
+{
+    <div class="alert alert-info">Chưa có đơn hàng nào.</div>
+}
+else
+{
+    <table class="table align-middle">
+        <thead><tr><th>Mã</th><th>Ngày</th><th>Tổng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td><a asp-page="/OrderDetails" asp-route-id="@order.Id">#@order.Id.ToString()[..8]</a></td>
+                    <td>@order.OrderDate.ToString("dd/MM HH:mm")</td>
+                    <td>@order.TotalAmount.ToString("N0") đ</td>
+                    <td><span class="badge bg-info text-dark">@order.Status</span></td>
+                    <td>
+                        <form method="post" class="d-flex gap-1 flex-wrap">
+                            <input type="hidden" name="id" value="@order.Id" />
+                            @if (order.Status == OrderStatus.Pending)
+                            {
+                                <button asp-page-handler="Confirm" class="btn btn-sm btn-primary">Xác nhận thanh toán</button>
+                            }
+                            @if (order.Status == OrderStatus.Paid)
+                            {
+                                <button asp-page-handler="Ship" class="btn btn-sm btn-primary">Giao hàng</button>
+                            }
+                            @if (order.Status == OrderStatus.Shipped)
+                            {
+                                <button asp-page-handler="Complete" class="btn btn-sm btn-success">Hoàn tất</button>
+                            }
+                            @if (order.IsCancellable)
+                            {
+                                <button asp-page-handler="Cancel" class="btn btn-sm btn-outline-danger">Huỷ</button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

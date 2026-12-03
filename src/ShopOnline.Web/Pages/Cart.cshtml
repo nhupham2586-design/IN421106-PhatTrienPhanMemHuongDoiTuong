@@ -1,0 +1,46 @@
+@page
+@model CartModel
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<h1 class="h3 mb-3">Giỏ hàng</h1>
+
+@if (TempData["Message"] is string ok) { <div class="alert alert-success">@ok</div> }
+@if (TempData["Error"] is string bad) { <div class="alert alert-danger">@bad</div> }
+
+@if (Model.Cart is null || Model.Cart.Items.Count == 0)
+{
+    <div class="alert alert-info">Giỏ hàng trống. <a asp-page="/Index">Chọn sản phẩm</a>.</div>
+}
+else
+{
+    <table class="table align-middle">
+        <thead><tr><th>Sản phẩm</th><th class="text-end">Đơn giá</th><th class="text-center">SL</th><th class="text-end">Thành tiền</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var item in Model.Cart.Items)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td class="text-end">@item.UnitPrice.ToString("N0") đ</td>
+                    <td class="text-center">@item.Quantity</td>
+                    <td class="text-end">@item.LineTotal.ToString("N0") đ</td>
+                    <td>
+                        <form method="post" asp-page-handler="Remove">
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Xoá</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="fw-bold">
+                <td colspan="3" class="text-end">Tổng (@Model.Cart.ItemCount sản phẩm)</td>
+                <td class="text-end">@Model.Cart.TotalAmount.ToString("N0") đ</td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+    <a asp-page="/Checkout" class="btn btn-success">Đặt hàng →</a>
+}

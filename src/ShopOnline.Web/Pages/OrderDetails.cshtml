@@ -1,0 +1,37 @@
+@page "{id:guid}"
+@model OrderDetailsModel
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+@if (Model.Order is null)
+{
+    <div class="alert alert-danger">Không tìm thấy đơn hàng.</div>
+}
+else
+{
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Đơn hàng #@Model.Order.Id.ToString()[..8]</h1>
+        <span class="badge bg-primary fs-6">@Model.Order.Status</span>
+    </div>
+    <p class="text-muted">Ngày đặt: @Model.Order.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+
+    <table class="table">
+        <thead><tr><th>Sản phẩm</th><th class="text-center">SL</th><th class="text-end">Đơn giá</th><th class="text-end">Thành tiền</th></tr></thead>
+        <tbody>
+            @foreach (var item in Model.Order.Items)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td class="text-center">@item.Quantity</td>
+                    <td class="text-end">@item.UnitPrice.ToString("N0") đ</td>
+                    <td class="text-end">@item.LineTotal.ToString("N0") đ</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="fw-bold"><td colspan="3" class="text-end">Tổng cộng</td><td class="text-end">@Model.Order.TotalAmount.ToString("N0") đ</td></tr>
+        </tfoot>
+    </table>
+    <a asp-page="/Index" class="btn btn-primary">Tiếp tục mua hàng</a>
+}
