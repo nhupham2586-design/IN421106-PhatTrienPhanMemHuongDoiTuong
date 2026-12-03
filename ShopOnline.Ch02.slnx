@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ShopOnline.Ch02.App/ShopOnline.Ch02.App.csproj" />
+    <Project Path="src/ShopOnline.Ch02.Domain/ShopOnline.Ch02.Domain.csproj" />
+    <Project Path="src/ShopOnline.Ch02.Tests/ShopOnline.Ch02.Tests.csproj" />
+  </Folder>
+</Solution>
