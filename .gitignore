@@ -11,6 +11,9 @@ obj/
 *.cache
 TestResults/
 
+## Secrets / Docker env
+.env
+
 ## SQLite local demo
 *.db
 *.db-shm
